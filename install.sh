@@ -51,10 +51,13 @@ install_deps() {
 }
 
 needs_deps() {
+  if ! command -v python3 >/dev/null 2>&1; then
+    return 0
+  fi
   if ! command -v cjs >/dev/null 2>&1 && ! command -v gjs >/dev/null 2>&1; then
     return 0
   fi
-  if ! python3 -c "import gi, cairo; gi.require_version('Gtk', '3.0')" >/dev/null 2>&1; then
+  if ! python3 -c "import gi, cairo; gi.require_version('Gtk', '3.0'); gi.require_version('Pango', '1.0'); gi.require_version('PangoCairo', '1.0'); gi.require_version('Wnck', '3.0'); from gi.repository import Gtk, Pango, PangoCairo, Wnck" >/dev/null 2>&1; then
     return 0
   fi
   return 1
