@@ -153,6 +153,29 @@ UI_TEXT = {
     },
 }
 
+DECOR_LABELS_EN = {
+    "auto": "Auto (my location)",
+    "seignosse": "Seignosse beach",
+    "mer": "Seaside",
+    "campagne": "Countryside",
+    "montagne": "Mountains",
+    "ville": "Big city",
+    "gare": "Train station",
+    "aeroport": "Airport",
+    "stade": "Stadium",
+    "desert": "Desert",
+    "londres": "London",
+    "seoul": "Seoul",
+    "barcelone": "Barcelona",
+    "venise": "Venice",
+    "athenes": "Athens",
+    "moscou": "Moscow",
+    "dubai": "Dubai",
+    "lecaire": "Cairo",
+    "pekin": "Beijing",
+    "singapour": "Singapore",
+}
+
 
 def load_config() -> dict:
     default = {
@@ -1452,8 +1475,9 @@ class PixelRoomWallpaperApp:
 
         grid.attach(Gtk.Label(label=self.t("dlg_decor"), xalign=0), 0, 1, 1, 1)
         combo_decor = Gtk.ComboBoxText()
+        use_en = self.lang_of() != "fr"
         for k, lbl in mpw.DECOR_CHOICES:
-            combo_decor.append(k, lbl)
+            combo_decor.append(k, DECOR_LABELS_EN.get(k, lbl) if use_en else lbl)
         combo_decor.set_active_id(s.get("decorOverride", "auto"))
         grid.attach(combo_decor, 1, 1, 1, 1)
 
@@ -1513,10 +1537,11 @@ class PixelRoomWallpaperApp:
         resp = dlg.run()
         if resp == Gtk.ResponseType.OK:
             prev_city = s.get("location") or ""
+            prev_opt = s.get("option") or "English"
             prev_vps_url = s.get("vpsUrl") or ""
             s["location"] = entry_city.get_text().strip()
             s["decorOverride"] = combo_decor.get_active_id() or "auto"
-            s["option"] = combo_lang.get_active_id() or "Automatique"
+            s["option"] = combo_lang.get_active_id() or "English"
             s["animated"] = (combo_anim.get_active_id() or "1") == "1"
             s["autoPauseOnMaximized"] = (combo_pause.get_active_id() or "1") == "1"
             s["vpsName"] = entry_vps_name.get_text().strip() or "VPS"
@@ -1533,7 +1558,7 @@ class PixelRoomWallpaperApp:
             self._sync_timers()
             if s["vpsUrl"] and s["vpsUrl"] != prev_vps_url:
                 self.poll_vps_async()
-            if s["location"] != prev_city or not self.weather_data:
+            if s["location"] != prev_city or s["option"] != prev_opt or not self.weather_data:
                 self.refresh_weather_async()
             else:
                 self._ensure_scene_frames()
