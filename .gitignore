@@ -1,0 +1,15 @@
+# Dossiers d'outils / agents locaux (hors projet)
+.agents/
+AGENTS.md
+plugins/
+skills/
+
+# Fichiers Python & temporaires
+__pycache__/
+*.py[cod]
+*.bin
+*.tmp
+*.pid
+config.json
+lock_wallpaper.png
+.DS_Store
