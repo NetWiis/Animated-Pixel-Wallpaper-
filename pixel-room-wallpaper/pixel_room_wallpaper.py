@@ -158,7 +158,7 @@ def load_config() -> dict:
     default = {
         "settings": {
             "location": "",
-            "option": "Automatique",
+            "option": "English",
             "decorOverride": "auto",
             "temperatureUnit": "celsius",
             "animated": True,
@@ -492,11 +492,11 @@ class PixelRoomWallpaperApp:
 
     # --- Météo & Géolocalisation ---
     def lang_of(self) -> str:
-        opt = self.config["settings"].get("option", "Automatique")
+        opt = self.config["settings"].get("option", "English")
         if opt in mpw.LANGS:
             return mpw.LANGS[opt]
-        sys_lang = (os.environ.get("LANG") or "fr")[:2].lower()
-        return sys_lang if sys_lang in mpw.SAY else "fr"
+        sys_lang = (os.environ.get("LANG") or "en")[:2].lower()
+        return sys_lang if sys_lang in mpw.SAY else "en"
 
     def t(self, key: str) -> str:
         return UI_TEXT["fr" if self.lang_of() == "fr" else "en"][key]
