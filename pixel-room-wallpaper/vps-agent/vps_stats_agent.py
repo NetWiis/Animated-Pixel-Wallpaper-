@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-Mini-agent de statistiques VPS ultra-léger (zéro dépendance externe, stdlib Python 3).
+Mini-agent de statistiques VPS / serveur distant ultra-léger (zéro dépendance externe, stdlib Python 3).
 Expose GET /stats en JSON à partir de /proc et os.statvfs.
 
-Recommandation sécurité : écouter uniquement sur l'IP Tailscale du VPS :
-  python3 vps_stats_agent.py --bind 100.x.y.z --port 9107 --token MON_TOKEN_SECRET
+Fonctionne avec n'importe quel type d'adresse (IP publique, LAN 192.168.x.x, WireGuard/Tailscale, domaine HTTPS) :
+  - IP publique ou LAN : python3 vps_stats_agent.py --bind 0.0.0.0 --port 9107 --token MON_TOKEN_SECRET
+  - IP VPN privée      : python3 vps_stats_agent.py --bind 10.x.y.z --port 9107 --token MON_TOKEN_SECRET
+  - Tunnel SSH / proxy : python3 vps_stats_agent.py --bind 127.0.0.1 --port 9107 --token MON_TOKEN_SECRET
 """
 
 import argparse
@@ -229,13 +231,15 @@ def make_handler(collector: VpsCollector, token: str):
 
 def main():
     ap = argparse.ArgumentParser(description="Mini API HTTP/JSON de stats VPS pour Pixel Room")
-    ap.add_argument("--bind", default=os.environ.get("VPS_STATS_BIND", "127.0.0.1"), help="Adresse d'écoute (ex: IP Tailscale 100.x.y.z)")
+    ap.add_argument("--bind", default=os.environ.get("VPS_STATS_BIND", "0.0.0.0"), help="Adresse d'écoute : 0.0.0.0 (IP publique / LAN, défaut), IP VPN privée, ou 127.0.0.1")
     ap.add_argument("--port", type=int, default=int(os.environ.get("VPS_STATS_PORT", "9107")), help="Port HTTP (défaut: 9107)")
     ap.add_argument("--token", default=os.environ.get("VPS_STATS_TOKEN", ""), help="Token optionnel (Authorization: Bearer ...)")
     ap.add_argument("--disk", default=os.environ.get("VPS_STATS_DISK", "/"), help="Point(s) de montage séparés par des virgules (ex: /,/mnt/data ; /mnt/data auto-détecté si monté)")
     args = ap.parse_args()
 
     collector = VpsCollector(disk_path=args.disk)
+    if not args.token and args.bind not in ("127.0.0.1", "::1", "localhost"):
+        print("Attention : écoute hors localhost sans --token (ajoute --token SECRET pour protéger /stats).", flush=True)
     server = ThreadingHTTPServer((args.bind, args.port), make_handler(collector, args.token))
     print(f"VPS stats agent actif sur http://{args.bind}:{args.port}/stats", flush=True)
     try:

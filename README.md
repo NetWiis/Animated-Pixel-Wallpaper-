@@ -13,7 +13,7 @@ Consomme **~1 % CPU** quand le bureau est visible et tombe automatiquement à **
 3. [Installation, mise à jour et désinstallation](#installation-mise-à-jour-et-désinstallation)
 4. [Utilisation au quotidien](#utilisation-au-quotidien)
 5. [Personnaliser et modifier le fond d'écran](#personnaliser-et-modifier-le-fond-décran)
-6. [Optionnel : afficher les stats d'un VPS distant](#optionnel--afficher-les-stats-dun-vps-distant)
+6. [Optionnel : afficher les stats d'un VPS / serveur distant](#optionnel--afficher-les-stats-dun-vps--serveur-distant)
 7. [Utiliser uniquement les petits widgets flottants](#utiliser-uniquement-les-petits-widgets-flottants)
 8. [Dépannage (FAQ)](#dépannage-faq)
 
@@ -153,12 +153,60 @@ Dans [`pixel-room-wallpaper/render_room_wallpaper.mjs`](pixel-room-wallpaper/ren
 
 ---
 
-## Optionnel : afficher les stats d'un VPS distant
+## Optionnel : afficher les stats d'un VPS / serveur distant
 
-Un mini-agent Python **sans dépendance externe** se trouve dans [`pixel-room-wallpaper/vps-agent/`](pixel-room-wallpaper/vps-agent/README.md) :
-- Conçu pour écouter uniquement sur ton interface privée **Tailscale** ou **WireGuard** (`http://100.x.y.z:9107/stats`) avec un token secret `Authorization: Bearer`.
-- Supporte plusieurs disques/volumes (détecte automatiquement `/mnt/data` s'il est monté, ou via `--disk /,/mnt/data,/mnt/backup`) et affiche une jauge dédiée par volume dans `SSD`.
-- Guide complet d'installation **et de désinstallation** du service systemd : [`pixel-room-wallpaper/vps-agent/README.md`](pixel-room-wallpaper/vps-agent/README.md).
+Le fichier de l'agent Python (1 seul script **sans aucune dépendance**) est inclus dans le dépôt ici :
+[`pixel-room-wallpaper/vps-agent/vps_stats_agent.py`](pixel-room-wallpaper/vps-agent/vps_stats_agent.py)
+
+Il fonctionne avec **n'importe quel type d'accès réseau** (**Tailscale n'est pas obligatoire**) :
+- **IP publique classique d'un VPS** (`http://203.0.113.10:9107/stats` ou derrière un domaine `https://...` Nginx/Caddy) — pense simplement à ouvrir le port `9107/tcp` dans ton pare-feu et à garder le `--token` actif.
+- **Serveur sur ton réseau local / Homelab / Raspberry Pi / NAS** (`http://192.168.1.50:9107/stats`).
+- **VPN privé** (WireGuard, Tailscale, ZeroTier, OpenVPN) en écoutant uniquement sur l'IP du VPN.
+- **Tunnel SSH** sans ouvrir aucun port (`--bind 127.0.0.1` sur le VPS, puis `ssh -N -L 9107:127.0.0.1:9107 user@IP_VPS` sur ton PC -> URL `http://127.0.0.1:9107/stats`).
+
+### Installation rapide de l'agent sur le serveur distant
+
+1. Copie [`pixel-room-wallpaper/vps-agent/vps_stats_agent.py`](pixel-room-wallpaper/vps-agent/vps_stats_agent.py) sur ton serveur :
+   ```bash
+   scp pixel-room-wallpaper/vps-agent/vps_stats_agent.py USER@IP_SERVEUR:/tmp/vps_stats_agent.py
+   ```
+2. En SSH sur le serveur, lance ce bloc (écoute par défaut sur `0.0.0.0:9107` protégé par un token aléatoire ; remplace `BIND_IP="0.0.0.0"` par une IP VPN ou `127.0.0.1` si tu préfères restreindre l'interface) :
+   ```bash
+   sudo mkdir -p /opt/vps-stats-agent
+   sudo mv /tmp/vps_stats_agent.py /opt/vps-stats-agent/vps_stats_agent.py
+
+   BIND_IP="0.0.0.0"
+   TOKEN=$(openssl rand -hex 16)
+   PUBLIC_IP=$(hostname -I | awk '{print $1}')
+   echo "URL à mettre dans Pixel Room   : http://${PUBLIC_IP}:9107/stats"
+   echo "Token à mettre dans Pixel Room : ${TOKEN}"
+
+   sudo tee /etc/systemd/system/vps-stats-agent.service >/dev/null <<EOF
+   [Unit]
+   Description=VPS Stats Agent (Pixel Room)
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=simple
+   ExecStart=/usr/bin/python3 /opt/vps-stats-agent/vps_stats_agent.py --bind ${BIND_IP} --port 9107 --token ${TOKEN} --disk /
+   Restart=always
+   RestartSec=5
+   User=nobody
+   NoNewPrivileges=true
+
+   [Install]
+   WantedBy=multi-user.target
+   EOF
+
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now vps-stats-agent.service
+   ```
+   *(Si tu utilises l'IP publique du VPS avec un pare-feu UFW actif : `sudo ufw allow 9107/tcp` — ou `sudo ufw allow from IP_DE_TON_PC to any port 9107 proto tcp` pour n'autoriser que chez toi.)*
+3. Dans **Pixel Room**, clique sur **Réglages** en bas à droite et colle l'**URL** et le **Token**.
+
+- **Plusieurs disques** : `/mnt/data` est détecté automatiquement s'il est monté ; pour d'autres volumes, ajoute `--disk /,/mnt/data,/mnt/backup`.
+- Guide détaillé (reverse-proxy HTTPS, multi-disques, désinstallation de l'agent) : [`pixel-room-wallpaper/vps-agent/README.md`](pixel-room-wallpaper/vps-agent/README.md).
 
 ---
 
@@ -180,7 +228,7 @@ Si tu préfères conserver ta propre photo de fond d'écran et poser uniquement 
 - **L'icône dans la barre système (systray) n'apparaît pas :**
   Elle est optionnelle (le clic droit directement sur le fond d'écran ouvre le même menu). Sur Ubuntu/Debian, installe `sudo apt install gir1.2-ayatanaappindicator3-0.1`.
 - **Mon VPS affiche `hors ligne` :**
-  Vérifie depuis ton PC : `curl -H "Authorization: Bearer TON_TOKEN" "http://IP_TAILSCALE:9107/stats"`. Si tu as mis à jour `vps_stats_agent.py`, pense à relancer `sudo systemctl restart vps-stats-agent.service` sur le VPS.
+  Vérifie depuis ton PC : `curl -H "Authorization: Bearer TON_TOKEN" "http://IP_DU_SERVEUR:9107/stats"`. Si tu passes par l'IP publique du VPS, vérifie que le port `9107/tcp` est ouvert dans le pare-feu du VPS (UFW / Security Group hébergeur). Si tu as mis à jour `vps_stats_agent.py`, relance `sudo systemctl restart vps-stats-agent.service` sur le serveur.
 - **Vérifier que tout fonctionne après une modification du code :**
   ```bash
   python3 pixel-room-wallpaper/test_smoke.py

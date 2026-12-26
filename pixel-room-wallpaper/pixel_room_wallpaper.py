@@ -1406,7 +1406,7 @@ class PixelRoomWallpaperApp:
 
         grid.attach(Gtk.Label(label="URL API VPS :", xalign=0), 0, 7, 1, 1)
         entry_vps_url = Gtk.Entry()
-        entry_vps_url.set_placeholder_text("http://100.x.y.z:9107/stats")
+        entry_vps_url.set_placeholder_text("http://IP_OU_DOMAINE:9107/stats")
         entry_vps_url.set_text(s.get("vpsUrl") or "")
         grid.attach(entry_vps_url, 1, 7, 1, 1)
 
