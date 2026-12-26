@@ -8,16 +8,16 @@ FORCE_DEPS=0
 
 usage() {
   cat <<'EOF'
-Usage : ./install.sh [OPTIONS]
+Usage: ./install.sh [OPTIONS]
 
-Installe et lance Pixel Room (fond d'écran animé météo + stats PC/VPS).
-Si des paquets système manquent (GTK3, Cairo, Wnck, GJS/CJS), ils sont installés automatiquement.
+Installs and launches Pixel Room (animated weather + PC/VPS stats wallpaper).
+Any missing system packages (Python 3, GTK3, Cairo, Pango, Wnck, GJS/CJS) are installed automatically.
 
-Options :
-  --deps          Forcer la vérification/installation des paquets système
-  --no-autostart  Installer dans le menu d'applications sans lancement au démarrage du PC
-  --no-launch     Ne pas démarrer le fond d'écran immédiatement après l'installation
-  -h, --help      Afficher cette aide
+Options:
+  --deps          Force checking/installing system packages
+  --no-autostart  Add to the app menu without launching at login
+  --no-launch     Do not start the wallpaper immediately after installation
+  -h, --help      Show this help message
 EOF
 }
 
@@ -27,25 +27,25 @@ for arg in "$@"; do
     --no-autostart) AUTOSTART=0 ;;
     --no-launch) LAUNCH=0 ;;
     -h|--help) usage; exit 0 ;;
-    *) echo "Option inconnue : $arg"; usage; exit 1 ;;
+    *) echo "Unknown option: $arg"; usage; exit 1 ;;
   esac
 done
 
 install_deps() {
   if command -v apt-get >/dev/null 2>&1; then
-    echo "-> Installation des paquets système (Debian / Ubuntu / Linux Mint)..."
+    echo "-> Installing system packages (Debian / Ubuntu / Linux Mint)..."
     sudo apt-get update
     sudo apt-get install -y python3 python3-gi python3-gi-cairo python3-cairo gir1.2-gtk-3.0 gir1.2-wnck-3.0 gir1.2-ayatanaappindicator3-0.1 gjs || \
     sudo apt-get install -y python3 python3-gi python3-gi-cairo python3-cairo gir1.2-gtk-3.0 gir1.2-wnck-3.0 cjs
   elif command -v dnf >/dev/null 2>&1; then
-    echo "-> Installation des paquets système (Fedora)..."
+    echo "-> Installing system packages (Fedora)..."
     sudo dnf install -y python3 python3-gobject python3-cairo gtk3 libwnck3 libayatana-appindicator-gtk3 gjs
   elif command -v pacman >/dev/null 2>&1; then
-    echo "-> Installation des paquets système (Arch Linux)..."
+    echo "-> Installing system packages (Arch Linux)..."
     sudo pacman -Sy --needed python python-gobject python-cairo gtk3 libwnck3 libayatana-appindicator gjs
   else
-    echo "Gestionnaire de paquets non reconnu."
-    echo "Installe manuellement : python3-gi, python3-cairo, gtk3, libwnck3 et gjs (ou cjs)."
+    echo "Unsupported package manager."
+    echo "Please install manually: python3-gi, python3-cairo, gtk3, libwnck3, and gjs (or cjs)."
     exit 1
   fi
 }
@@ -74,9 +74,9 @@ else
 fi
 
 if [[ "$LAUNCH" -eq 1 ]]; then
-  echo "-> Démarrage de Pixel Room..."
+  echo "-> Starting Pixel Room..."
   nohup python3 "$ROOT/pixel-room-wallpaper/pixel_room_wallpaper.py" >/dev/null 2>&1 &
-  echo "Terminé ! Pixel Room tourne sur ton bureau (clique sur 'Réglages' en bas à droite pour le personnaliser)."
+  echo "Done! Pixel Room is running on your desktop (click 'Settings' at the bottom right to customize it)."
 else
-  echo "Terminé ! Tu peux lancer Pixel Room avec : ./pixel-room-wallpaper/lancer.sh"
+  echo "Done! Start Pixel Room anytime with: ./pixel-room-wallpaper/lancer.sh"
 fi
