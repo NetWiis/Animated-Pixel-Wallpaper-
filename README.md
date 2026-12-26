@@ -1,5 +1,7 @@
 # Pixel Room — Animated Pixel-Art Wallpaper for Linux (Weather + PC & VPS Stats)
 
+![Pixel Room live demo (10 cities, weather, PC & VPS stats)](assets/pixel-room-showcase.gif)
+
 | Kyoto · Dusk (Clear) | Seoul · Night (Clear) |
 | --- | --- |
 | ![Kyoto dusk preview](assets/preview-dusk.png) | ![Seoul night preview](assets/preview-night.png) |
