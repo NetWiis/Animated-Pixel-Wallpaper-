@@ -67,12 +67,13 @@ def test_vps_agent_disks_and_auth():
     except PermissionError:
         return  # Sandbox sans bind loopback
     port = srv.server_address[1]
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     th = threading.Thread(target=srv.serve_forever, daemon=True)
     th.start()
     try:
         for bad_url in (f"http://127.0.0.1:{port}/stats", f"http://127.0.0.1:{port}/stats?token=tok123"):
             try:
-                urllib.request.urlopen(bad_url, timeout=2.0)
+                opener.open(bad_url, timeout=2.0)
                 raise AssertionError("401 attendu")
             except urllib.error.HTTPError as e:
                 assert e.code == 401
@@ -80,7 +81,7 @@ def test_vps_agent_disks_and_auth():
             f"http://127.0.0.1:{port}/stats",
             headers={"Authorization": "Bearer tok123"},
         )
-        with urllib.request.urlopen(req, timeout=2.0) as resp:
+        with opener.open(req, timeout=2.0) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
             assert "disks" in payload and "cpu_pct" in payload
     finally:

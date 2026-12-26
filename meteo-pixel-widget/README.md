@@ -1,33 +1,32 @@
-# Météo pixel — Version Bureau Linux 🌅
+# Météo pixel — Widget Bureau Linux autonome
 
-Reproduction fidèle sur ordinateur Linux (GTK 3 + WebKit2) du widget **Météo pixel** (`AxelCorral/meteo-pixel-widget`), avec l'animation pixel-art en temps réel de la vidéo et détection automatique de la localisation.
+Adaptation native ultra-légère (`GTK 3` + `Cairo` + `GJS/CJS`, sans navigateur embarqué) du widget **Météo pixel** ([`AxelCorral/meteo-pixel-widget`](https://github.com/AxelCorral/meteo-pixel-widget)), avec 34 paysages/villes en pixel-art animé et détection automatique de la position.
 
-## Lancer le widget
+> *Note : Si tu utilises le fond d'écran complet [`pixel-room-wallpaper`](../README.md), la météo y est déjà intégrée dans la baie vitrée.*
 
-```bash
-./lancer.sh
-```
+## Lancer, installer ou désinstaller
 
-ou depuis le menu d'applications **Météo pixel** (après installation du lanceur).
-
-## Installer dans le menu d'applications (et démarrage automatique)
-
-- Ajouter au menu d'applications :
+- **Lancer** :
+  ```bash
+  ./lancer.sh
+  ```
+- **Ajouter au menu d'applications** :
   ```bash
   ./install-desktop.sh
   ```
-- Ajouter aussi au démarrage de la session Linux :
+- **Activer aussi au démarrage de la session** :
   ```bash
   ./install-desktop.sh --autostart
+  ```
+- **Désinstaller** :
+  ```bash
+  rm -f ~/.local/share/applications/meteo-pixel-widget.desktop ~/.config/autostart/meteo-pixel-widget.desktop
+  # Optionnel : supprimer aussi ses réglages
+  rm -rf ~/.config/meteo-pixel-widget
   ```
 
 ## Utilisation
 
-- **Déplacer le widget** : clique-glisse n'importe où sur le paysage. La position est mémorisée automatiquement.
-- **Explorer les heures** : clique sur **‹** et **›** (ou flèches clavier `←` / `→`), ou directement sur l'une des 24 barres de température. Clique sur l'heure centrale pour revenir à maintenant.
-- **Barre au survol** (en haut à droite quand la souris passe sur le widget) :
-  - `📍` Revenir à ta position automatique
-  - `↻` Actualiser la météo
-  - `⚙` Ouvrir les réglages (ville personnalisée, format *Petit / Moyen / Grand / 5 jours*, décor auto ou parmi les 30 paysages, langue, `°C`/`°F`, animation vidéo ON/OFF, position fenêtre *Premier plan / Sur le bureau / Normale*)
-  - `✕` Fermer le widget
-- **Icône dans la barre système** : permet d'afficher/masquer le widget, d'ouvrir les réglages ou de quitter.
+- **Déplacer le widget** : clique-glisse n'importe où sur le paysage (position mémorisée dans `~/.config/meteo-pixel-widget/config.json`).
+- **Explorer les heures** : boutons `‹` / `›`, flèches clavier `←` / `→` ou clic sur l'une des 24 barres de température.
+- **Barre d'actions au survol** (en haut à droite) : position auto, actualiser, réglages (ville, format *Petit / Moyen / Grand / 5 jours*, choix parmi les **34 décors**, langue, `°C`/`°F`, animation ON/OFF, niveau de fenêtre *Sur le bureau / Normale / Premier plan*) et fermer.

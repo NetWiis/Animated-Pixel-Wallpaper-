@@ -1,19 +1,29 @@
-# Pixel Room — Fond d'écran animé Pixel-Art Tout-en-un (Météo + Stats PC & VPS)
+# Pixel Room — Dossier du fond d'écran animé
 
-Unifie en **un seul processus ultra-léger** (GTK 3 + Cairo + `Wnck`) :
-1. **Grande baie vitrée météo panoramique** :
-   - 34 décors pixel-art (dont Tokyo, Osaka, Kyoto, Séoul, Mont-Saint-Michel, Paris…) avec éclairage réel de l'heure et météo en direct.
-   - Effets vitre : gouttes glissant sous la pluie/orage, poussières au soleil par temps clair.
-   - Carte **prévisions 5 jours** repliable (bouton `5 jours` ou clic sur la carte).
-2. **Bureau PC interactif (PC portable + second écran externe)** :
-   - **Grand écran externe** : bascule `[PC | VPS]`, jauges cliquables CPU, RAM + ZRAM, SSD (multi-volumes sur VPS, ex. `/` + `/mnt/data`) et graphique 24 barres.
-   - **Écran du PC portable ouvert** : débits Réseau (`↓` / `↑`), courbe réseau, températures capteurs, batterie/secteur et durée d'activité.
-   - **Décor** : horloge numérique rétro (`HH:MM`), mini-étagère de figurines Evangelion (`Eva-02`, `Eva-01`, `Eva-00`), guirlande lumineuse et bougie nocturnes, chat roux endormi qui respire (`z Z`), tasse fumante et plantes vertes.
-3. **Mode 0 % CPU & Écran verrouillé** :
-   - Pause automatique à **0 % CPU** via `Wnck` dès qu'une fenêtre est maximisée ou plein écran.
-   - Synchronisation automatique de la scène courante sur l'écran verrouillé Cinnamon (`lock_wallpaper.png`).
+Ce dossier contient l'application tout-en-un (`pixel_room_wallpaper.py`) et le générateur de scène pixel-art (`render_room_wallpaper.mjs`).
+Pour la documentation complète (installation globale, désinstallation et guide de personnalisation), consulte le [**README principal à la racine du dépôt**](../README.md).
 
-## Commandes
-- Lancer : `./lancer.sh`
-- Activer au démarrage automatique : `./install-desktop.sh --autostart`
-- Lancer les tests smoke : `python3 test_smoke.py`
+## Commandes rapides (depuis ce dossier)
+
+- **Lancer / recharger immédiatement** (remplace proprement l'instance en cours) :
+  ```bash
+  ./lancer.sh &
+  ```
+- **Installer le lanceur menu + démarrage automatique** :
+  ```bash
+  ./install-desktop.sh --autostart
+  ```
+- **Désinstaller** (depuis la racine du dépôt) :
+  ```bash
+  ../uninstall.sh
+  ```
+- **Exécuter les tests smoke** :
+  ```bash
+  python3 test_smoke.py
+  ```
+
+## Fichiers principaux
+
+- `pixel_room_wallpaper.py` : fenêtre bureau GTK 3 / Cairo, superposition temps réel (météo, 5 jours, jauges PC & VPS multi-volumes), pause plein écran `Wnck` et synchro écran verrouillé.
+- `render_room_wallpaper.mjs` : rendu pixel-art `480×270` tramé Bayer 8×8 de la chambre (palette jour/crépuscule/nuit, plantes, chat endormi, figurines Evangelion, guirlande, pluie sur vitre).
+- `vps-agent/vps_stats_agent.py` : mini-agent HTTP/JSON sans dépendance à installer sur un VPS distant ([voir sa doc](vps-agent/README.md)).
