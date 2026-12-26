@@ -76,6 +76,83 @@ GREEN_RGB = (0xA5 / 255.0, 0xC7 / 255.0, 0x64 / 255.0)
 GOLD_RGB = (0xFF / 255.0, 0xD0 / 255.0, 0x5A / 255.0)
 RED_RGB = (0xE8 / 255.0, 0x5D / 255.0, 0x4A / 255.0)
 
+UI_TEXT = {
+    "fr": {
+        "gb": "Go", "tb": "To", "mb": "Mo",
+        "today_short": "Auj.",
+        "online": "en ligne", "offline": "hors ligne",
+        "offline_last": "hors ligne (dernières valeurs)",
+        "ext_monitor": "Écran externe", "laptop": "PC portable",
+        "disks": "disques", "uptime": "Actif", "uptime_since": "Actif depuis",
+        "zram_on": "ZRAM actif", "swap": "Swap",
+        "ram_mem": "Mémoire RAM", "cpu_load": "Charge CPU",
+        "disk_io": "Activité disque NVMe (Mo/s)", "net": "Réseau",
+        "volumes": "Volumes",
+        "ac": "Secteur", "bat": "Batterie",
+        "now_suffix": "(actuel)",
+        "btn_5d": "5 jours", "btn_locate": "Ma position",
+        "btn_refresh": "Actualiser", "btn_settings": "Réglages",
+        "menu_locate": "Ma position automatique",
+        "menu_refresh": "Actualiser météo & stats",
+        "menu_settings": "Réglages Pixel Room…",
+        "menu_quit": "Quitter le fond animé",
+        "dlg_title": "Réglages — Fond animé Pixel Room",
+        "dlg_cancel": "Annuler", "dlg_apply": "Appliquer",
+        "dlg_city": "Ville météo (vide = auto) :",
+        "dlg_city_ph": "Ma position automatique",
+        "dlg_decor": "Paysage par la fenêtre :",
+        "dlg_lang": "Langue :",
+        "dlg_lang_auto": "Automatique",
+        "dlg_anim": "Animation pixel-art :",
+        "dlg_anim_on": "Animée (6 FPS doux)",
+        "dlg_anim_off": "Image fixe (0 % CPU)",
+        "dlg_pause": "Pause auto si fenêtre plein écran :",
+        "dlg_pause_on": "Activée (0 % CPU en travaillant)",
+        "dlg_pause_off": "Désactivée",
+        "dlg_vps_name": "Nom du VPS :",
+        "dlg_vps_url": "URL API VPS :",
+        "dlg_vps_url_ph": "http://IP_OU_DOMAINE:9107/stats",
+        "dlg_vps_tok": "Token VPS (optionnel) :",
+    },
+    "en": {
+        "gb": "GB", "tb": "TB", "mb": "MB",
+        "today_short": "Today",
+        "online": "online", "offline": "offline",
+        "offline_last": "offline (last values)",
+        "ext_monitor": "External monitor", "laptop": "Laptop",
+        "disks": "disks", "uptime": "Up", "uptime_since": "Uptime",
+        "zram_on": "ZRAM on", "swap": "Swap",
+        "ram_mem": "RAM memory", "cpu_load": "CPU load",
+        "disk_io": "NVMe disk activity (MB/s)", "net": "Network",
+        "volumes": "Volumes",
+        "ac": "AC", "bat": "Battery",
+        "now_suffix": "(now)",
+        "btn_5d": "5 days", "btn_locate": "My location",
+        "btn_refresh": "Refresh", "btn_settings": "Settings",
+        "menu_locate": "My automatic location",
+        "menu_refresh": "Refresh weather & stats",
+        "menu_settings": "Pixel Room settings…",
+        "menu_quit": "Quit wallpaper",
+        "dlg_title": "Settings — Pixel Room Wallpaper",
+        "dlg_cancel": "Cancel", "dlg_apply": "Apply",
+        "dlg_city": "Weather city (empty = auto):",
+        "dlg_city_ph": "My automatic location",
+        "dlg_decor": "Window scenery:",
+        "dlg_lang": "Language:",
+        "dlg_lang_auto": "Automatic",
+        "dlg_anim": "Pixel-art animation:",
+        "dlg_anim_on": "Animated (smooth 6 FPS)",
+        "dlg_anim_off": "Static image (0% CPU)",
+        "dlg_pause": "Auto-pause on fullscreen window:",
+        "dlg_pause_on": "Enabled (0% CPU while working)",
+        "dlg_pause_off": "Disabled",
+        "dlg_vps_name": "VPS name:",
+        "dlg_vps_url": "VPS API URL:",
+        "dlg_vps_url_ph": "http://IP_OR_DOMAIN:9107/stats",
+        "dlg_vps_tok": "VPS token (optional):",
+    },
+}
+
 
 def load_config() -> dict:
     default = {
@@ -420,6 +497,9 @@ class PixelRoomWallpaperApp:
             return mpw.LANGS[opt]
         sys_lang = (os.environ.get("LANG") or "fr")[:2].lower()
         return sys_lang if sys_lang in mpw.SAY else "fr"
+
+    def t(self, key: str) -> str:
+        return UI_TEXT["fr" if self.lang_of() == "fr" else "en"][key]
 
     def unit_symbol(self) -> str:
         return "F" if self.config["settings"].get("temperatureUnit") == "fahrenheit" else "C"
@@ -844,7 +924,7 @@ class PixelRoomWallpaperApp:
                 for i_d, day in enumerate(days):
                     ry = fy + 10 + i_d * 24
                     if i_d == 0:
-                        d_lbl = "Auj." if self.lang_of() == "fr" else say["today"]
+                        d_lbl = self.t("today_short")
                     else:
                         dt = datetime.strptime(day["date"], "%Y-%m-%d")
                         d_lbl = weekdays[dt.weekday()].capitalize()
@@ -870,10 +950,10 @@ class PixelRoomWallpaperApp:
         title_max_w = m1_w - (176.0 if vps_url_cfg else 66.0)
         if src_mode == "vps":
             lat_txt = f" · {self.vps_latency_ms} ms" if (self.vps_online and self.vps_latency_ms is not None) else ""
-            status_lbl = f"en ligne{lat_txt}" if self.vps_online else "hors ligne"
+            status_lbl = f"{self.t('online')}{lat_txt}" if self.vps_online else self.t("offline")
             m1_title = f"{vps_name} · {status_lbl}"
         else:
-            m1_title = f"Écran externe · {self.collector.cpu_model}"
+            m1_title = f"{self.t('ext_monitor')} · {self.collector.cpu_model}"
 
         self._draw_text(
             cr,
@@ -933,23 +1013,24 @@ class PixelRoomWallpaperApp:
             v_load = vd.get("load1", 0.0)
             v_up = vd.get("uptime") or "—"
             v_disks = vd.get("disks") or []
-            _fmt_sz = lambda g: (f"{g / 1024.0:.1f} To".replace(".", ",") if g >= 1000.0 else f"{g:.0f} Go")
+            _fmt_sz = lambda g: (f"{g / 1024.0:.1f} {self.t('tb')}".replace(".", "," if self.lang_of() == "fr" else ".") if g >= 1000.0 else f"{g:.0f} {self.t('gb')}")
             if len(v_disks) > 1:
-                disk_txt = f"{_fmt_sz(float(vd.get('disk_used_gib') or 0))} / {_fmt_sz(float(vd.get('disk_tot_gib') or 0))} · {len(v_disks)} disques"
+                disk_txt = f"{_fmt_sz(float(vd.get('disk_used_gib') or 0))} / {_fmt_sz(float(vd.get('disk_tot_gib') or 0))} · {len(v_disks)} {self.t('disks')}"
             else:
-                disk_txt = f"{_fmt_sz(float(vd.get('disk_used_gib') or 0))} / {_fmt_sz(float(vd.get('disk_tot_gib') or 0))} · Actif {v_up}"
+                disk_txt = f"{_fmt_sz(float(vd.get('disk_used_gib') or 0))} / {_fmt_sz(float(vd.get('disk_tot_gib') or 0))} · {self.t('uptime')} {v_up}"
             m1_rows = [
-                ("cpu", "CPU", v_cpu, f"{int(round(v_cpu))}% · load {v_load}".replace(".", ",")),
-                ("ram", "RAM", v_ram, f"{float(vd.get('ram_used_gib') or 0):.1f}/{float(vd.get('ram_tot_gib') or 0):.1f} Go ({int(round(v_ram))}%)".replace(".", ",")),
+                ("cpu", "CPU", v_cpu, f"{int(round(v_cpu))}% · load {v_load}".replace(".", "," if self.lang_of() == "fr" else ".")),
+                ("ram", "RAM", v_ram, f"{float(vd.get('ram_used_gib') or 0):.1f}/{float(vd.get('ram_tot_gib') or 0):.1f} {self.t('gb')} ({int(round(v_ram))}%)".replace(".", "," if self.lang_of() == "fr" else ".")),
                 ("disk", "SSD", v_disk, disk_txt),
             ]
             active_hist = list(self.vps_history[focus_graph])
         else:
-            zram_note = f"Swap {int(round(st['swap_used_mib']))} Mo" if st["swap_used_mib"] >= 8 else "ZRAM actif"
+            zram_note = f"{self.t('swap')} {int(round(st['swap_used_mib']))} {self.t('mb')}" if st["swap_used_mib"] >= 8 else self.t("zram_on")
+            dec = "," if self.lang_of() == "fr" else "."
             m1_rows = [
-                ("cpu", "CPU", st["cpu_pct"], f"{int(round(st['cpu_pct']))}% · {st['freq_ghz']:.1f} GHz · {int(round(st['cpu_temp'] or 0))}°C".replace(".", ",")),
-                ("ram", "RAM", st["ram_pct"], f"{st['ram_used_gib']:.1f}/{st['ram_tot_gib']:.1f} Go ({int(round(st['ram_pct']))}%) · {zram_note}".replace(".", ",")),
-                ("disk", "SSD", st["disk_pct"], f"{st['disk_used_gib']:.0f}/{st['disk_tot_gib']:.0f} Go ({int(round(st['disk_pct']))}%) · L {psw.format_rate_short(st['disk_read_bps'])}"),
+                ("cpu", "CPU", st["cpu_pct"], f"{int(round(st['cpu_pct']))}% · {st['freq_ghz']:.1f} GHz · {int(round(st['cpu_temp'] or 0))}°C".replace(".", dec)),
+                ("ram", "RAM", st["ram_pct"], f"{st['ram_used_gib']:.1f}/{st['ram_tot_gib']:.1f} {self.t('gb')} ({int(round(st['ram_pct']))}%) · {zram_note}".replace(".", dec)),
+                ("disk", "SSD", st["disk_pct"], f"{st['disk_used_gib']:.0f}/{st['disk_tot_gib']:.0f} {self.t('gb')} ({int(round(st['disk_pct']))}%) · R {psw.format_rate_short(st['disk_read_bps'])}" if self.lang_of() != "fr" else f"{st['disk_used_gib']:.0f}/{st['disk_tot_gib']:.0f} {self.t('gb')} ({int(round(st['disk_pct']))}%) · L {psw.format_rate_short(st['disk_read_bps'])}"),
             ]
             active_hist = list(self.collector.history[focus_graph])
 
@@ -986,30 +1067,30 @@ class PixelRoomWallpaperApp:
             vd = self.vps_data or {}
             if focus_graph == "ram":
                 p_hero = f"{int(round(float(vd.get('ram_pct') or 0)))}%"
-                g_label = f"Mémoire RAM · {vps_name}"
+                g_label = f"{self.t('ram_mem')} · {vps_name}"
             elif focus_graph == "disk":
                 p_hero = f"{int(round(float(vd.get('disk_pct') or 0)))}%"
                 v_disks = vd.get("disks") or []
                 if len(v_disks) > 1:
-                    g_label = " · ".join(f"{d.get('path', '/')} {float(d.get('used_gib') or 0):.0f}/{float(d.get('tot_gib') or 0):.0f} Go" for d in v_disks)
+                    g_label = " · ".join(f"{d.get('path', '/')} {float(d.get('used_gib') or 0):.0f}/{float(d.get('tot_gib') or 0):.0f} {self.t('gb')}" for d in v_disks)
                 else:
-                    g_label = f"Réseau {vps_name} : ↓ {psw.format_rate_short(float(vd.get('net_down_bps') or 0))}  ↑ {psw.format_rate_short(float(vd.get('net_up_bps') or 0))}"
+                    g_label = f"{self.t('net')} {vps_name}: ↓ {psw.format_rate_short(float(vd.get('net_down_bps') or 0))}  ↑ {psw.format_rate_short(float(vd.get('net_up_bps') or 0))}"
             else:
                 p_hero = f"{int(round(float(vd.get('cpu_pct') or 0)))}%"
-                g_label = f"Charge CPU · {vps_name}"
+                g_label = f"{self.t('cpu_load')} · {vps_name}"
             if not self.vps_online:
                 p_hero = "--"
-                g_label = f"{vps_name} hors ligne (dernières valeurs)"
+                g_label = f"{vps_name} {self.t('offline_last')}"
         else:
             if focus_graph == "ram":
                 p_hero = f"{int(round(st['ram_pct']))}%"
-                g_label = "Mémoire RAM (48 s)"
+                g_label = f"{self.t('ram_mem')} (48 s)"
             elif focus_graph == "disk":
                 p_hero = f"{int(round(st['disk_pct']))}%"
-                g_label = "Activité disque NVMe (Mo/s)"
+                g_label = self.t("disk_io")
             else:
                 p_hero = f"{int(round(st['cpu_pct']))}%"
-                g_label = "Charge CPU (48 s)"
+                g_label = f"{self.t('cpu_load')} (48 s)"
 
         p_key = f"{p_hero}|{self.ground_int}"
         if p_key != self.pc_num_key or self.pc_num_surf is None:
@@ -1031,9 +1112,9 @@ class PixelRoomWallpaperApp:
         chart_w = max(120.0, inner_m1 - pw_num - 22.0)
         vps_multi_disks = (src_mode == "vps" and focus_graph == "disk" and len((self.vps_data or {}).get("disks") or []) > 1)
         if vps_multi_disks:
-            _fmt_sz = lambda g: (f"{g / 1024.0:.1f} To".replace(".", ",") if g >= 1000.0 else f"{g:.0f} Go")
+            _fmt_sz = lambda g: (f"{g / 1024.0:.1f} {self.t('tb')}".replace(".", "," if self.lang_of() == "fr" else ".") if g >= 1000.0 else f"{g:.0f} {self.t('gb')}")
             v_disks = (self.vps_data or {}).get("disks") or []
-            self._draw_text(cr, f"Volumes · {vps_name}", pad_x, g_top, 11.0 * (sy / 4.0), 600, (*CREAM_RGB, 0.72), chart_w, "left", mono=True)
+            self._draw_text(cr, f"{self.t('volumes')} · {vps_name}", pad_x, g_top, 11.0 * (sy / 4.0), 600, (*CREAM_RGB, 0.72), chart_w, "left", mono=True)
             shown = v_disks[:4]
             d_top = g_top + 22.0
             d_step = max(24.0, min(36.0, (g_h - 24.0) / max(1, len(shown))))
@@ -1065,7 +1146,7 @@ class PixelRoomWallpaperApp:
 
         # 5. ÉCRAN DU PC PORTABLE À DROITE (cellules x=338..432, y=122..177 -> 376x220 px)
         m2_x, m2_y, m2_w, m2_h = 338 * sx, 122 * sy, 94 * sx, 55 * sy
-        self._draw_text(cr, f"PC portable · {st['active_iface']}", m2_x + 54, m2_y + 4, 12.0 * (sy / 4.0), 600, (*CREAM_RGB, 0.95), m2_w - 60, "left", mono=True)
+        self._draw_text(cr, f"{self.t('laptop')} · {st['active_iface']}", m2_x + 54, m2_y + 4, 12.0 * (sy / 4.0), 600, (*CREAM_RGB, 0.95), m2_w - 60, "left", mono=True)
 
         p2_x = m2_x + 16
         in2_w = m2_w - 32
@@ -1088,21 +1169,22 @@ class PixelRoomWallpaperApp:
         self._draw_text(cr, f"CPU {ct}  ·  NVMe {nt}  ·  Wi-Fi {wt}", p2_x, sep_y + 8, 11.0 * (sy / 4.0), 600, (*CREAM_RGB, 0.94), in2_w, "left", mono=True)
 
         if st.get("bat_pct") is not None:
-            b_state = "Secteur" if st.get("bat_charging") else "Batterie"
-            b_line = f"Batterie {st['bat_pct']}% ({b_state}) · Actif {st['uptime']}"
+            b_state = self.t("ac") if st.get("bat_charging") else self.t("bat")
+            b_line = f"{self.t('bat')} {st['bat_pct']}% ({b_state}) · {self.t('uptime')} {st['uptime']}"
         else:
-            b_line = f"Actif depuis {st['uptime']}"
+            b_line = f"{self.t('uptime_since')} {st['uptime']}"
         self._draw_text(cr, b_line, p2_x, sep_y + 28, 11.0 * (sy / 4.0), 600, (*(GOLD_RGB if st.get("bat_charging") else CREAM_RGB), 0.92), in2_w, "left", mono=True)
         if vps_url_cfg:
             if self.vps_online and self.vps_data:
                 vps_line = f"{vps_name} : CPU {int(round(float(self.vps_data.get('cpu_pct') or 0)))}% · RAM {int(round(float(self.vps_data.get('ram_pct') or 0)))}% · {self.vps_latency_ms} ms"
                 vps_col = GREEN_RGB
             else:
-                vps_line = f"{vps_name} : hors ligne"
+                vps_line = f"{vps_name} : {self.t('offline')}"
                 vps_col = RED_RGB
             self._draw_text(cr, vps_line, p2_x, sep_y + 48, 11.0 * (sy / 4.0), 600, (*vps_col, 0.92), in2_w, "left", mono=True)
         else:
-            self._draw_text(cr, f"Session ↓ {st['net_rx_tot_gib']:.1f} Go  ·  ↑ {st['net_tx_tot_gib']:.1f} Go".replace(".", ","), p2_x, sep_y + 48, 11.0 * (sy / 4.0), 400, (*CREAM_RGB, 0.80), in2_w, "left", mono=True)
+            dec = "," if self.lang_of() == "fr" else "."
+            self._draw_text(cr, f"Session ↓ {st['net_rx_tot_gib']:.1f} {self.t('gb')}  ·  ↑ {st['net_tx_tot_gib']:.1f} {self.t('gb')}".replace(".", dec), p2_x, sep_y + 48, 11.0 * (sy / 4.0), 400, (*CREAM_RGB, 0.80), in2_w, "left", mono=True)
 
         # 6. BANDEAU SOMBRE SOUS LE BUREAU (grille verticale 4 px) :
         if wv:
@@ -1123,7 +1205,7 @@ class PixelRoomWallpaperApp:
                 self._draw_chevron(cr, nav_x + 24, nav_y + 18, -1)
                 self.hit_regions.append(("prev_hour", None, nav_x, nav_y, 48, 36))
 
-            h_lbl = wv["clock"] if wv["is_now"] else f"{wv['clock']} (actuel)"
+            h_lbl = wv["clock"] if wv["is_now"] else f"{wv['clock']} {self.t('now_suffix')}"
             hx_btn, hw_btn = nav_x + 56, 104.0
             if self._is_hit_hovered(hx_btn, nav_y, hw_btn, 36):
                 psw.rounded_rect_path(cr, hx_btn, nav_y, hw_btn, 36, 18)
@@ -1141,10 +1223,10 @@ class PixelRoomWallpaperApp:
         # À droite sous le bureau : boutons épurés sans emojis, alignés à la même hauteur
         ctrl_y = 248 * sy
         btns = [
-            ("toggle_forecast", "5 jours", 78.0),
-            ("locate", "Ma position", 104.0),
-            ("refresh", "Actualiser", 96.0),
-            ("settings", "Réglages", 92.0),
+            ("toggle_forecast", self.t("btn_5d"), 78.0),
+            ("locate", self.t("btn_locate"), 104.0),
+            ("refresh", self.t("btn_refresh"), 96.0),
+            ("settings", self.t("btn_settings"), 92.0),
         ]
         cur_rx = W - 48.0
         for act, label, bw in reversed(btns):
@@ -1305,21 +1387,21 @@ class PixelRoomWallpaperApp:
     def _build_menu(self) -> Gtk.Menu:
         menu = Gtk.Menu()
 
-        it_loc = Gtk.MenuItem(label="Ma position automatique")
+        it_loc = Gtk.MenuItem(label=self.t("menu_locate"))
         it_loc.connect("activate", lambda *_: self._handle_action("locate", None))
         menu.append(it_loc)
 
-        it_ref = Gtk.MenuItem(label="Actualiser météo & stats")
+        it_ref = Gtk.MenuItem(label=self.t("menu_refresh"))
         it_ref.connect("activate", lambda *_: self._handle_action("refresh", None))
         menu.append(it_ref)
 
-        it_set = Gtk.MenuItem(label="Réglages Pixel Room…")
+        it_set = Gtk.MenuItem(label=self.t("menu_settings"))
         it_set.connect("activate", lambda *_: self._open_settings_dialog())
         menu.append(it_set)
 
         menu.append(Gtk.SeparatorMenuItem())
 
-        it_quit = Gtk.MenuItem(label="Quitter le fond animé")
+        it_quit = Gtk.MenuItem(label=self.t("menu_quit"))
         it_quit.connect("activate", lambda *_: Gtk.main_quit())
         menu.append(it_quit)
 
@@ -1340,10 +1422,10 @@ class PixelRoomWallpaperApp:
         self.indicator.set_menu(self._build_menu())
 
     def _open_settings_dialog(self):
-        dlg = Gtk.Dialog(title="Réglages — Fond animé Pixel Room", transient_for=None, flags=0)
+        dlg = Gtk.Dialog(title=self.t("dlg_title"), transient_for=None, flags=0)
         dlg.set_position(Gtk.WindowPosition.CENTER)
         dlg.set_keep_above(True)
-        dlg.add_buttons("Annuler", Gtk.ResponseType.CANCEL, "Appliquer", Gtk.ResponseType.OK)
+        dlg.add_buttons(self.t("dlg_cancel"), Gtk.ResponseType.CANCEL, self.t("dlg_apply"), Gtk.ResponseType.OK)
         dlg.set_default_size(380, -1)
 
         box = dlg.get_content_area()
@@ -1357,10 +1439,10 @@ class PixelRoomWallpaperApp:
         box.add(grid)
         s = self.config["settings"]
 
-        grid.attach(Gtk.Label(label="Ville météo (vide = auto) :", xalign=0), 0, 0, 1, 1)
+        grid.attach(Gtk.Label(label=self.t("dlg_city"), xalign=0), 0, 0, 1, 1)
         cbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         entry_city = Gtk.Entry()
-        entry_city.set_placeholder_text("Ma position automatique")
+        entry_city.set_placeholder_text(self.t("dlg_city_ph"))
         entry_city.set_text(s.get("location") or "")
         entry_city.set_hexpand(True)
         btn_auto = Gtk.Button(label="Auto")
@@ -1368,49 +1450,57 @@ class PixelRoomWallpaperApp:
         cbox.pack_start(btn_auto, False, False, 0)
         grid.attach(cbox, 1, 0, 1, 1)
 
-        grid.attach(Gtk.Label(label="Paysage par la fenêtre :", xalign=0), 0, 1, 1, 1)
+        grid.attach(Gtk.Label(label=self.t("dlg_decor"), xalign=0), 0, 1, 1, 1)
         combo_decor = Gtk.ComboBoxText()
         for k, lbl in mpw.DECOR_CHOICES:
             combo_decor.append(k, lbl)
         combo_decor.set_active_id(s.get("decorOverride", "auto"))
         grid.attach(combo_decor, 1, 1, 1, 1)
 
-        grid.attach(Gtk.Label(label="Langue météo :", xalign=0), 0, 2, 1, 1)
+        grid.attach(Gtk.Label(label=self.t("dlg_lang"), xalign=0), 0, 2, 1, 1)
         combo_lang = Gtk.ComboBoxText()
-        for lbl in ("Automatique", "Français", "English", "Español", "Deutsch", "Italiano", "Português"):
-            combo_lang.append(lbl, lbl)
+        for opt_id, lbl in (
+            ("Automatique", self.t("dlg_lang_auto")),
+            ("Français", "Français"),
+            ("English", "English"),
+            ("Español", "Español"),
+            ("Deutsch", "Deutsch"),
+            ("Italiano", "Italiano"),
+            ("Português", "Português"),
+        ):
+            combo_lang.append(opt_id, lbl)
         combo_lang.set_active_id(s.get("option", "Automatique"))
         grid.attach(combo_lang, 1, 2, 1, 1)
 
-        grid.attach(Gtk.Label(label="Animation pixel-art :", xalign=0), 0, 3, 1, 1)
+        grid.attach(Gtk.Label(label=self.t("dlg_anim"), xalign=0), 0, 3, 1, 1)
         combo_anim = Gtk.ComboBoxText()
-        combo_anim.append("1", "Animée (6 FPS doux)")
-        combo_anim.append("0", "Image fixe (0 % CPU)")
+        combo_anim.append("1", self.t("dlg_anim_on"))
+        combo_anim.append("0", self.t("dlg_anim_off"))
         combo_anim.set_active_id("1" if s.get("animated", True) else "0")
         grid.attach(combo_anim, 1, 3, 1, 1)
 
-        grid.attach(Gtk.Label(label="Pause auto si fenêtre plein écran :", xalign=0), 0, 4, 1, 1)
+        grid.attach(Gtk.Label(label=self.t("dlg_pause"), xalign=0), 0, 4, 1, 1)
         combo_pause = Gtk.ComboBoxText()
-        combo_pause.append("1", "Activée (0 % CPU en travaillant)")
-        combo_pause.append("0", "Désactivée")
+        combo_pause.append("1", self.t("dlg_pause_on"))
+        combo_pause.append("0", self.t("dlg_pause_off"))
         combo_pause.set_active_id("1" if s.get("autoPauseOnMaximized", True) else "0")
         grid.attach(combo_pause, 1, 4, 1, 1)
 
         grid.attach(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), 0, 5, 2, 1)
 
-        grid.attach(Gtk.Label(label="Nom du VPS :", xalign=0), 0, 6, 1, 1)
+        grid.attach(Gtk.Label(label=self.t("dlg_vps_name"), xalign=0), 0, 6, 1, 1)
         entry_vps_name = Gtk.Entry()
         entry_vps_name.set_placeholder_text("VPS")
         entry_vps_name.set_text(s.get("vpsName") or "VPS")
         grid.attach(entry_vps_name, 1, 6, 1, 1)
 
-        grid.attach(Gtk.Label(label="URL API VPS :", xalign=0), 0, 7, 1, 1)
+        grid.attach(Gtk.Label(label=self.t("dlg_vps_url"), xalign=0), 0, 7, 1, 1)
         entry_vps_url = Gtk.Entry()
-        entry_vps_url.set_placeholder_text("http://IP_OU_DOMAINE:9107/stats")
+        entry_vps_url.set_placeholder_text(self.t("dlg_vps_url_ph"))
         entry_vps_url.set_text(s.get("vpsUrl") or "")
         grid.attach(entry_vps_url, 1, 7, 1, 1)
 
-        grid.attach(Gtk.Label(label="Token VPS (optionnel) :", xalign=0), 0, 8, 1, 1)
+        grid.attach(Gtk.Label(label=self.t("dlg_vps_tok"), xalign=0), 0, 8, 1, 1)
         entry_vps_token = Gtk.Entry()
         entry_vps_token.set_visibility(False)
         entry_vps_token.set_placeholder_text("Bearer token")
@@ -1437,6 +1527,8 @@ class PixelRoomWallpaperApp:
                 s["vpsUrl"] = ""
             s["vpsToken"] = entry_vps_token.get_text().strip()
             save_config(self.config)
+            if hasattr(self, "indicator"):
+                self.indicator.set_menu(self._build_menu())
             self._recompute_occlusion()
             self._sync_timers()
             if s["vpsUrl"] and s["vpsUrl"] != prev_vps_url:
