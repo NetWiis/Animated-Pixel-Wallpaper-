@@ -1,53 +1,53 @@
-# Pixel Room — Fond d'écran animé Pixel-Art pour Linux (Météo + Stats PC & VPS)
+# Pixel Room — Animated Pixel-Art Wallpaper for Linux (Weather + PC & VPS Stats)
 
-![Aperçu crépuscule Kyoto](assets/preview-dusk.png)
-![Aperçu nuit Séoul](assets/preview-night.png)
+![Kyoto dusk preview](assets/preview-dusk.png)
+![Seoul night preview](assets/preview-night.png)
 
-Fond d'écran animé en pixel-art **100 % natif et ultra-léger** (`Python 3` + `GTK 3` + `Cairo` + `GJS/CJS`).
-Consomme **~1 % CPU** quand le bureau est visible et tombe automatiquement à **0,0 % CPU** dès qu'une fenêtre est maximisée ou en plein écran.
+A **100% native, ultra-lightweight** animated pixel-art desktop wallpaper (`Python 3` + `GTK 3` + `Cairo` + `GJS/CJS`).
+Uses **~1% CPU** when the desktop is visible and automatically drops to **0.0% CPU** as soon as a window is maximized or fullscreen.
 
-## Sommaire
+## Contents
 
-1. [Fonctionnalités](#fonctionnalités)
-2. [Compatibilité](#compatibilité)
-3. [Installation, mise à jour et désinstallation](#installation-mise-à-jour-et-désinstallation)
-4. [Utilisation au quotidien](#utilisation-au-quotidien)
-5. [Personnaliser et modifier le fond d'écran](#personnaliser-et-modifier-le-fond-décran)
-6. [Optionnel : afficher les stats d'un VPS / serveur distant](#optionnel--afficher-les-stats-dun-vps--serveur-distant)
-7. [Utiliser uniquement les petits widgets flottants](#utiliser-uniquement-les-petits-widgets-flottants)
-8. [Dépannage (FAQ)](#dépannage-faq)
-
----
-
-## Fonctionnalités
-
-Une scène `480×270` mise à l'échelle pixel-perfect `×4` (`1920×1080`, et adaptable à toute résolution) :
-- **Baie vitrée météo en direct** :
-  - **34 paysages et villes** (Tokyo, Osaka, Kyoto, Séoul, Mont-Saint-Michel, Paris, New York, Londres, Rome, mer, montagne, campagne, gare, aéroport…) synchronisés avec ta position ou la ville de ton choix via Open-Meteo (sans clé API).
-  - Cycle lumineux réel (aube, jour, crépuscule, nuit), gouttes glissant sur la vitre par temps de pluie, poussières au soleil par temps clair et panneau **prévisions 5 jours** repliable.
-- **Bureau cosy & monitoring système temps réel** :
-  - **Grand écran externe** : jauges cliquables **CPU**, **RAM / ZRAM**, **SSD** + graphique temps réel, et bouton `[PC | VPS]` pour basculer sur un serveur distant (support multi-disques ex. `/` + `/mnt/data`).
-  - **PC portable ouvert** : débits réseau (`↓` / `↑`), températures capteurs, batterie/secteur et durée d'activité.
-  - **Décor animé** : chat roux endormi qui respire (`z Z`), tasse de café fumante, horloge numérique rétro (`HH:MM`), étagère de figurines (`Eva-02`, `Eva-01`, `Eva-00`), bougie scintillante et guirlande lumineuse nocturne.
-- **Économie d'énergie & Écran verrouillé** :
-  - Pause automatique à **0 % CPU** via `Wnck` dès qu'une fenêtre couvre le bureau.
-  - Synchronisation automatique de la scène courante avec l'écran verrouillé (Cinnamon & GNOME).
+1. [Features](#features)
+2. [Compatibility](#compatibility)
+3. [Install, update, and uninstall](#install-update-and-uninstall)
+4. [Daily usage](#daily-usage)
+5. [Customize and edit the wallpaper](#customize-and-edit-the-wallpaper)
+6. [Optional: monitor a remote VPS / server](#optional-monitor-a-remote-vps--server)
+7. [Standalone floating widgets](#standalone-floating-widgets)
+8. [Troubleshooting (FAQ)](#troubleshooting-faq)
 
 ---
 
-## Compatibilité
+## Features
 
-- **Distributions** : Linux Mint, Ubuntu, Debian, Pop!_OS, Fedora, Arch / Manjaro.
-- **Session graphique** : **X11 / Xorg** (Cinnamon, GNOME sur Xorg, XFCE, MATE). *Sur l'écran de connexion, choisis la session Xorg/X11 plutôt que Wayland pour que la couche bureau et la détection plein écran `Wnck` fonctionnent.*
-- **Zéro dépendance `pip` ou `npm`** : utilise uniquement les paquets système standard.
+A `480×270` pixel-art scene scaled cleanly `×4` (pixel-perfect `1920×1080`, adapts to any resolution):
+- **Live weather bay window**:
+  - **34 landscapes and cities** (Tokyo, Osaka, Kyoto, Seoul, Mont-Saint-Michel, Paris, New York, London, Rome, seaside, mountains, countryside, train station, airport…) synced to your location or chosen city via Open-Meteo (no API key needed).
+  - Real lighting cycle (dawn, day, dusk, night), raindrops sliding on the glass when raining, sunlit dust motes on clear days, and a collapsible **5-day forecast** card.
+- **Cozy desk & real-time system monitor**:
+  - **External monitor**: clickable **CPU**, **RAM / ZRAM**, **SSD** gauges + live bar chart, and a `[PC | VPS]` toggle to monitor a remote server (supports multiple mounted disks such as `/` + `/mnt/data`).
+  - **Open laptop**: live network throughput (`↓` / `↑`), hardware temperatures, battery/AC status, and uptime.
+  - **Living decor**: sleeping ginger cat breathing gently (`z Z`), steaming coffee mug, retro digital clock (`HH:MM`), shelf of Evangelion figurines (`Eva-02`, `Eva-01`, `Eva-00`), flickering candle, and fairy lights at night.
+- **Power saving & lock screen**:
+  - Automatic pause at **0% CPU** via `Wnck` whenever a window covers the desktop.
+  - Automatic sync of the current scene to your system lock screen (Cinnamon & GNOME).
 
 ---
 
-## Installation, mise à jour et désinstallation
+## Compatibility
 
-### Installer (en 1 bloc)
+- **Distributions**: Linux Mint, Ubuntu, Debian, Pop!_OS, Fedora, Arch / Manjaro.
+- **Display server**: **X11 / Xorg** (Cinnamon, GNOME on Xorg, XFCE, MATE). *On the login screen, pick an Xorg/X11 session instead of Wayland so desktop layering and `Wnck` fullscreen detection work properly.*
+- **Zero `pip` or `npm` dependencies**: uses standard system packages only.
 
-`install.sh` détecte ta distribution (`apt`, `dnf` ou `pacman`), installe automatiquement les paquets système s'il en manque, ajoute **Pixel Room** au démarrage de ta session et le lance :
+---
+
+## Install, update, and uninstall
+
+### Install (one block)
+
+`install.sh` detects your package manager (`apt`, `dnf`, or `pacman`), automatically installs any missing system packages (`python3`, `GTK 3`, `Cairo`, `Pango`, `Wnck`, `gjs`/`cjs`), enables autostart, and launches **Pixel Room**:
 
 ```bash
 git clone https://github.com/NetWiis/Animated-Pixel-Wallpaper-.git
@@ -56,11 +56,11 @@ chmod +x install.sh uninstall.sh
 ./install.sh
 ```
 
-Options utiles à l'installation :
-- `./install.sh --no-autostart` : installe dans le menu d'applications **sans** lancement automatique au démarrage du PC.
-- `./install.sh --deps` : force la réinstallation/vérification des paquets système.
+Useful install flags:
+- `./install.sh --no-autostart`: add to the app menu **without** launching at login.
+- `./install.sh --deps`: force checking/reinstalling system packages.
 
-### Mettre à jour
+### Update
 
 ```bash
 cd Animated-Pixel-Wallpaper-
@@ -68,109 +68,109 @@ git pull
 ./install.sh
 ```
 
-### Désinstaller proprement
+### Uninstall cleanly
 
-Pour arrêter le fond d'écran, supprimer le démarrage automatique, retirer les raccourcis du menu et rétablir ton fond d'écran système :
+Stops the wallpaper, removes autostart and menu launchers, and resets your system wallpaper if Pixel Room set it:
 
 ```bash
 ./uninstall.sh
 ```
 
-Pour supprimer **aussi** tes réglages enregistrés (`~/.config/pixel-room-wallpaper`) :
+To **also** delete saved settings (`~/.config/pixel-room-wallpaper`):
 
 ```bash
 ./uninstall.sh --purge
 ```
 
-*(Tu peux ensuite supprimer le dossier `Animated-Pixel-Wallpaper-`.)*
+*(You can then delete the `Animated-Pixel-Wallpaper-` folder.)*
 
 ---
 
-## Utilisation au quotidien
+## Daily usage
 
-- **Explorer la météo heure par heure** : clique sur l'une des 24 barres en bas à gauche sous le bureau, sur `<` / `>`, ou utilise la **molette de la souris** au-dessus de la baie vitrée. Clique sur l'heure centrale pour revenir au direct.
-- **Boutons en bas à droite** :
-  - `5 jours` : ouvre/ferme la carte des prévisions à 5 jours (cliquer sur la carte la referme aussi).
-  - `Ma position` : réactive la géolocalisation automatique.
-  - `Actualiser` : force une mise à jour météo + stats PC/VPS.
-  - `Réglages` : ouvre la fenêtre de configuration graphique.
-- **Écran externe du bureau** : clique sur `CPU`, `RAM` ou `SSD` pour changer la courbe affichée en bas de l'écran, ou sur `[PC | VPS]` lorsqu'un VPS est configuré.
-- **Clic droit n'importe où sur le fond** (ou icône dans la barre système) : menu rapide avec *Réglages* et *Quitter*.
+- **Browse weather hour by hour**: click any of the 24 bars under the desk on the left, click `<` / `>`, or scroll the **mouse wheel** over the window. Click the center clock to jump back to live weather.
+- **Bottom-right buttons**:
+  - `5 days`: toggle the 5-day forecast card (clicking the card also closes it).
+  - `My location`: switch back to automatic geolocation.
+  - `Refresh`: force an immediate weather + PC/VPS stats refresh.
+  - `Settings`: open the graphical settings dialog.
+- **External monitor**: click `CPU`, `RAM`, or `SSD` to switch the bottom chart, or `[PC | VPS]` when a VPS is configured.
+- **Right-click anywhere on the wallpaper** (or the tray icon): quick menu with *Settings* and *Quit*.
 
 ---
 
-## Personnaliser et modifier le fond d'écran
+## Customize and edit the wallpaper
 
-Après toute modification d'un fichier `.py` ou `.mjs`, relance simplement :
+After editing any `.py` or `.mjs` file, simply reload:
 
 ```bash
 ./pixel-room-wallpaper/lancer.sh &
 ```
-*(L'ancienne instance est arrêtée proprement et remplacée aussitôt.)*
+*(The previous instance is stopped cleanly and replaced immediately.)*
 
-### 1. Fichier de configuration (`~/.config/pixel-room-wallpaper/config.json`)
+### 1. Configuration file (`~/.config/pixel-room-wallpaper/config.json`)
 
-Modifiable via le bouton **Réglages** ou directement dans `~/.config/pixel-room-wallpaper/config.json` :
+Editable from **Settings** or directly in `~/.config/pixel-room-wallpaper/config.json`:
 
-| Clé | Valeurs possibles | Effet |
+| Key | Possible values | Effect |
 | --- | --- | --- |
-| `location` | `""` (auto) ou `"Kyoto"`, `"Lyon"`… | Ville météo (`""` utilise ta position IP/locale) |
-| `decorOverride` | `"auto"`, `"kyoto"`, `"osaka"`, `"seoul"`, `"montsaintmichel"`, `"paris"`, `"mer"`, `"montagne"`… | Force le paysage visible par la fenêtre (34 choix) |
-| `temperatureUnit` | `"celsius"` ou `"fahrenheit"` | Unité des températures (`°C` / `°F`) |
-| `option` | `"Automatique"`, `"Français"`, `"English"`, `"Español"`, `"Deutsch"`, `"Italiano"`, `"Português"` | Langue de l'interface météo |
-| `animated` | `true` / `false` | `false` fige l'image pixel-art à 0 % CPU permanent |
-| `autoPauseOnMaximized` | `true` / `false` | Pause automatique quand une fenêtre est maximisée |
-| `syncLockWallpaper` | `true` / `false` | Met à jour le fond de l'écran verrouillé selon l'heure/météo |
-| `monitor1Source` | `"pc"` ou `"vps"` | Source affichée sur l'écran externe |
-| `vpsName` / `vpsUrl` / `vpsToken` | Texte | Nom, URL `http://IP:9107/stats` et token `Bearer` du VPS |
+| `location` | `""` (auto) or `"Kyoto"`, `"Moscow"`… | Weather city (`""` uses automatic location) |
+| `decorOverride` | `"auto"`, `"kyoto"`, `"osaka"`, `"seoul"`, `"montsaintmichel"`, `"paris"`, `"mer"`, `"montagne"`… | Force the window scenery (34 options) |
+| `temperatureUnit` | `"celsius"` or `"fahrenheit"` | Temperature unit (`°C` / `°F`) |
+| `option` | `"English"`, `"Français"`, `"Español"`, `"Deutsch"`, `"Italiano"`, `"Português"`, `"Automatique"` | Interface & weather language (defaults to English) |
+| `animated` | `true` / `false` | `false` freezes the scene at permanent 0% CPU |
+| `autoPauseOnMaximized` | `true` / `false` | Auto-pause when a window is maximized |
+| `syncLockWallpaper` | `true` / `false` | Update the lock screen wallpaper with time/weather |
+| `monitor1Source` | `"pc"` or `"vps"` | Source shown on the external monitor |
+| `vpsName` / `vpsUrl` / `vpsToken` | Text | VPS label, `http://IP:9107/stats` URL, and Bearer token |
 
-### 2. Changer la vitesse d'animation (FPS)
+### 2. Change animation speed (FPS)
 
-Dans [`pixel-room-wallpaper/pixel_room_wallpaper.py`](pixel-room-wallpaper/pixel_room_wallpaper.py), cherche `GLib.timeout_add(165, self._on_anim_tick)` :
-- `165` ms = **6 FPS** (défaut : fluide et ultra-économe).
-- `125` ms = **8 FPS** (plus rapide) ou `250` ms = **4 FPS** (très lent).
-- Le nombre d'images du cycle se règle dans `_ensure_scene_frames` (`n_frames = 12`).
+In [`pixel-room-wallpaper/pixel_room_wallpaper.py`](pixel-room-wallpaper/pixel_room_wallpaper.py), look for `GLib.timeout_add(165, self._on_anim_tick)`:
+- `165` ms = **6 FPS** (default: smooth and very light).
+- `125` ms = **8 FPS** (faster) or `250` ms = **4 FPS** (slower).
+- Frame count per loop is set in `_ensure_scene_frames` (`n_frames = 12`).
 
-### 3. Modifier ou remplacer les figurines sur la mini-étagère
+### 3. Edit or replace the shelf figurines
 
-Dans [`pixel-room-wallpaper/render_room_wallpaper.mjs`](pixel-room-wallpaper/render_room_wallpaper.mjs) (tout en bas de `renderFullRoomFrame`), les 3 figurines (`eva02`, `eva01`, `eva00`) sont dessinées en **grille ASCII** très simple (`.` = transparent, chaque lettre correspond à une couleur `#RRGGBB` de sa palette `eva01Pal`, etc.) :
-- Modifie les chaînes de caractères pour dessiner tes propres personnages/objets pixel-art.
-- Pour retirer la mini-étagère et les figurines, supprime ou commente le bloc `// Mini-étagère de collection` et les 3 appels `drawSprite(...)`.
+In [`pixel-room-wallpaper/render_room_wallpaper.mjs`](pixel-room-wallpaper/render_room_wallpaper.mjs) (near the bottom of `renderFullRoomFrame`), the 3 figurines (`eva02`, `eva01`, `eva00`) are drawn from simple **ASCII grids** (`.` = transparent, each letter maps to a `#RRGGBB` color in `eva01Pal`, etc.):
+- Edit the character rows to draw your own pixel-art characters or objects.
+- To remove the mini-shelf and figurines, delete or comment out the `// Mini-étagère de collection` block and the 3 `drawSprite(...)` calls.
 
-### 4. Changer les couleurs des murs et de la chambre
+### 4. Change the room wall & lighting colors
 
-Dans [`pixel-room-wallpaper/render_room_wallpaper.mjs`](pixel-room-wallpaper/render_room_wallpaper.mjs), la fonction `buildRoomPalette(hour, sky)` définit les 5 teintes de base en hexadécimal :
-- `dayInks` : palette de jour (ombres → mur beige-sable éclairé → reflets clairs)
-- `duskInks` : palette dorée/ambrée au lever et coucher du soleil
-- `nightInks` : palette bleu nuit cosy
-- Suivies des 6 accents colorés (terre cuite, roux/or du chat, LED chaude, bois chêne, plantes vertes, reflets tech).
+In [`pixel-room-wallpaper/render_room_wallpaper.mjs`](pixel-room-wallpaper/render_room_wallpaper.mjs), `buildRoomPalette(hour, sky)` defines the 5 base hex tones:
+- `dayInks`: daytime palette (shadows → warm beige wall → highlights)
+- `duskInks`: golden/amber sunrise and sunset palette
+- `nightInks`: cozy night-blue palette
+- Followed by 6 accent color groups (terracotta, ginger/gold cat, warm LED, oak wood, green plants, cyan tech reflections).
 
-### 5. Ajouter une nouvelle ville par la fenêtre (en 3 étapes)
+### 5. Add a new city to the window (3 steps)
 
-1. Ajoute son identifiant (ex. `"lisbonne"`) dans `PLACES` de [`meteo-pixel-widget/web/engine/formats.mjs`](meteo-pixel-widget/web/engine/formats.mjs).
-2. Crée `export function lisbonne(e) { ... }` dans [`meteo-pixel-widget/web/engine/cities.mjs`](meteo-pixel-widget/web/engine/cities.mjs) en prenant exemple sur `kyoto` ou `paris`.
-3. Ajoute `("lisbonne", "Lisbonne")` dans `DECOR_CHOICES` (et ses coordonnées GPS dans `CITIES` pour la détection auto) de [`meteo-pixel-widget/meteo_pixel_widget.py`](meteo-pixel-widget/meteo_pixel_widget.py).
+1. Add its ID (e.g. `"lisbon"`) to `PLACES` in [`meteo-pixel-widget/web/engine/formats.mjs`](meteo-pixel-widget/web/engine/formats.mjs).
+2. Add `export function lisbon(e) { ... }` to [`meteo-pixel-widget/web/engine/cities.mjs`](meteo-pixel-widget/web/engine/cities.mjs), modeled on `kyoto` or `paris`.
+3. Add `("lisbon", "Lisbon")` to `DECOR_CHOICES` (and its GPS coordinates to `CITIES` for auto-detection) in [`meteo-pixel-widget/meteo_pixel_widget.py`](meteo-pixel-widget/meteo_pixel_widget.py).
 
 ---
 
-## Optionnel : afficher les stats d'un VPS / serveur distant
+## Optional: monitor a remote VPS / server
 
-Le fichier de l'agent Python (1 seul script **sans aucune dépendance**) est inclus dans le dépôt ici :
+A single-file Python agent (**zero external dependencies**) is included at:
 [`pixel-room-wallpaper/vps-agent/vps_stats_agent.py`](pixel-room-wallpaper/vps-agent/vps_stats_agent.py)
 
-Il fonctionne avec **n'importe quel type d'accès réseau** (**Tailscale n'est pas obligatoire**) :
-- **IP publique classique d'un VPS** (`http://203.0.113.10:9107/stats` ou derrière un domaine `https://...` Nginx/Caddy) — pense simplement à ouvrir le port `9107/tcp` dans ton pare-feu et à garder le `--token` actif.
-- **Serveur sur ton réseau local / Homelab / Raspberry Pi / NAS** (`http://192.168.1.50:9107/stats`).
-- **VPN privé** (WireGuard, Tailscale, ZeroTier, OpenVPN) en écoutant uniquement sur l'IP du VPN.
-- **Tunnel SSH** sans ouvrir aucun port (`--bind 127.0.0.1` sur le VPS, puis `ssh -N -L 9107:127.0.0.1:9107 user@IP_VPS` sur ton PC -> URL `http://127.0.0.1:9107/stats`).
+It works over **any network setup** (**Tailscale is not required**):
+- **Public VPS IP** (`http://203.0.113.10:9107/stats` or behind a `https://...` Nginx/Caddy reverse proxy) — just allow port `9107/tcp` in your firewall and keep `--token` enabled.
+- **Home LAN / Homelab / Raspberry Pi / NAS** (`http://192.168.1.50:9107/stats`).
+- **Private VPN** (WireGuard, Tailscale, ZeroTier, OpenVPN) binding only to the VPN IP.
+- **SSH tunnel** with zero open ports (`--bind 127.0.0.1` on the server, then `ssh -N -L 9107:127.0.0.1:9107 user@SERVER_IP` locally → URL `http://127.0.0.1:9107/stats`).
 
-### Installation rapide de l'agent sur le serveur distant
+### Quick setup on the remote server
 
-1. Copie [`pixel-room-wallpaper/vps-agent/vps_stats_agent.py`](pixel-room-wallpaper/vps-agent/vps_stats_agent.py) sur ton serveur :
+1. Copy [`pixel-room-wallpaper/vps-agent/vps_stats_agent.py`](pixel-room-wallpaper/vps-agent/vps_stats_agent.py) to your server:
    ```bash
-   scp pixel-room-wallpaper/vps-agent/vps_stats_agent.py USER@IP_SERVEUR:/tmp/vps_stats_agent.py
+   scp pixel-room-wallpaper/vps-agent/vps_stats_agent.py USER@SERVER_IP:/tmp/vps_stats_agent.py
    ```
-2. En SSH sur le serveur, lance ce bloc (écoute par défaut sur `0.0.0.0:9107` protégé par un token aléatoire ; remplace `BIND_IP="0.0.0.0"` par une IP VPN ou `127.0.0.1` si tu préfères restreindre l'interface) :
+2. Over SSH on the server, install the systemd service (listens on `0.0.0.0:9107` protected by a random Bearer token; change `BIND_IP="0.0.0.0"` to a VPN IP or `127.0.0.1` to restrict it):
    ```bash
    sudo mkdir -p /opt/vps-stats-agent
    sudo mv /tmp/vps_stats_agent.py /opt/vps-stats-agent/vps_stats_agent.py
@@ -178,8 +178,8 @@ Il fonctionne avec **n'importe quel type d'accès réseau** (**Tailscale n'est p
    BIND_IP="0.0.0.0"
    TOKEN=$(openssl rand -hex 16)
    PUBLIC_IP=$(hostname -I | awk '{print $1}')
-   echo "URL à mettre dans Pixel Room   : http://${PUBLIC_IP}:9107/stats"
-   echo "Token à mettre dans Pixel Room : ${TOKEN}"
+   echo "URL for Pixel Room   : http://${PUBLIC_IP}:9107/stats"
+   echo "Token for Pixel Room : ${TOKEN}"
 
    sudo tee /etc/systemd/system/vps-stats-agent.service >/dev/null <<EOF
    [Unit]
@@ -202,41 +202,41 @@ Il fonctionne avec **n'importe quel type d'accès réseau** (**Tailscale n'est p
    sudo systemctl daemon-reload
    sudo systemctl enable --now vps-stats-agent.service
    ```
-   *(Si tu utilises l'IP publique du VPS avec un pare-feu UFW actif : `sudo ufw allow 9107/tcp` — ou `sudo ufw allow from IP_DE_TON_PC to any port 9107 proto tcp` pour n'autoriser que chez toi.)*
-3. Dans **Pixel Room**, clique sur **Réglages** en bas à droite et colle l'**URL** et le **Token**.
+   *(If connecting over a public IP with UFW active: `sudo ufw allow 9107/tcp` — or restrict to your home IP with `sudo ufw allow from YOUR_HOME_IP to any port 9107 proto tcp`.)*
+3. In **Pixel Room**, open **Settings** and paste the **URL** and **Token**.
 
-- **Plusieurs disques** : `/mnt/data` est détecté automatiquement s'il est monté ; pour d'autres volumes, ajoute `--disk /,/mnt/data,/mnt/backup`.
-- Guide détaillé (reverse-proxy HTTPS, multi-disques, désinstallation de l'agent) : [`pixel-room-wallpaper/vps-agent/README.md`](pixel-room-wallpaper/vps-agent/README.md).
-
----
-
-## Utiliser uniquement les petits widgets flottants
-
-Si tu préfères conserver ta propre photo de fond d'écran et poser uniquement des widgets pixel-art déplaçables :
-
-1. Désactive l'autostart du fond complet : `./uninstall.sh`
-2. Lance ou installe au choix :
-   - **Widget Météo seul** : `./meteo-pixel-widget/install-desktop.sh --autostart` puis `./meteo-pixel-widget/lancer.sh &` ([doc](meteo-pixel-widget/README.md))
-   - **Widget Stats PC seul** : `./pc-stats-pixel-widget/install-desktop.sh --autostart` puis `./pc-stats-pixel-widget/lancer.sh &` ([doc](pc-stats-pixel-widget/README.md))
+- **Multiple disks**: `/mnt/data` is auto-detected when mounted separately; for other mount points, pass `--disk /,/mnt/data,/mnt/backup`.
+- Full guide (HTTPS reverse proxy, multi-disk, uninstalling the agent): [`pixel-room-wallpaper/vps-agent/README.md`](pixel-room-wallpaper/vps-agent/README.md).
 
 ---
 
-## Dépannage (FAQ)
+## Standalone floating widgets
 
-- **Le fond d'écran s'ouvre comme une fenêtre normale ou passe devant mes applications :**
-  Tu es probablement sur une session **Wayland** (qui interdit aux applications de se placer sur la couche bureau). Déconnecte-toi et sélectionne **Ubuntu on Xorg** / **GNOME on Xorg** / **Cinnamon (X11)** sur l'écran de connexion.
-- **L'icône dans la barre système (systray) n'apparaît pas :**
-  Elle est optionnelle (le clic droit directement sur le fond d'écran ouvre le même menu). Sur Ubuntu/Debian, installe `sudo apt install gir1.2-ayatanaappindicator3-0.1`.
-- **Mon VPS affiche `hors ligne` :**
-  Vérifie depuis ton PC : `curl -H "Authorization: Bearer TON_TOKEN" "http://IP_DU_SERVEUR:9107/stats"`. Si tu passes par l'IP publique du VPS, vérifie que le port `9107/tcp` est ouvert dans le pare-feu du VPS (UFW / Security Group hébergeur). Si tu as mis à jour `vps_stats_agent.py`, relance `sudo systemctl restart vps-stats-agent.service` sur le serveur.
-- **Vérifier que tout fonctionne après une modification du code :**
+If you prefer keeping your own wallpaper and using draggable pixel-art widgets instead:
+
+1. Disable the full wallpaper autostart: `./uninstall.sh`
+2. Launch or install either widget:
+   - **Weather widget only**: `./meteo-pixel-widget/install-desktop.sh --autostart` then `./meteo-pixel-widget/lancer.sh &` ([docs](meteo-pixel-widget/README.md))
+   - **PC stats widget only**: `./pc-stats-pixel-widget/install-desktop.sh --autostart` then `./pc-stats-pixel-widget/lancer.sh &` ([docs](pc-stats-pixel-widget/README.md))
+
+---
+
+## Troubleshooting (FAQ)
+
+- **The wallpaper opens like a normal window or covers my apps:**
+  You are likely running a **Wayland** session (which blocks desktop-layer positioning). Log out and choose **Ubuntu on Xorg** / **GNOME on Xorg** / **Cinnamon (X11)** at the login screen.
+- **No tray icon appears:**
+  It is optional (right-clicking anywhere on the wallpaper opens the same menu). On Ubuntu/Debian, install `sudo apt install gir1.2-ayatanaappindicator3-0.1`.
+- **My VPS shows `offline`:**
+  Test from your PC: `curl -H "Authorization: Bearer YOUR_TOKEN" "http://SERVER_IP:9107/stats"`. When using a public IP, make sure port `9107/tcp` is allowed in the server firewall / cloud security group. After updating `vps_stats_agent.py`, run `sudo systemctl restart vps-stats-agent.service`.
+- **Run smoke tests after editing the code:**
   ```bash
   python3 pixel-room-wallpaper/test_smoke.py
   ```
 
 ---
 
-## Crédits & Licence
+## Credits & License
 
-- Distribué sous licence **MIT** ([`LICENSE`](LICENSE)).
-- Le moteur de paysages météo extérieurs en pixel-art tramé (`meteo-pixel-widget/web/engine/`) est basé sur [**meteo-pixel-widget**](https://github.com/AxelCorral/meteo-pixel-widget) d'Axel Corral.
+- Licensed under the **MIT License** ([`LICENSE`](LICENSE)).
+- The dithered pixel-art outdoor weather engine (`meteo-pixel-widget/web/engine/`) is based on [**meteo-pixel-widget**](https://github.com/AxelCorral/meteo-pixel-widget) by Axel Corral.

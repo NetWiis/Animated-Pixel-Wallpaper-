@@ -1,29 +1,29 @@
-# Pixel Room — Dossier du fond d'écran animé
+# Pixel Room — Animated Wallpaper Folder
 
-Ce dossier contient l'application tout-en-un (`pixel_room_wallpaper.py`) et le générateur de scène pixel-art (`render_room_wallpaper.mjs`).
-Pour la documentation complète (installation globale, désinstallation et guide de personnalisation), consulte le [**README principal à la racine du dépôt**](../README.md).
+This folder contains the all-in-one wallpaper app (`pixel_room_wallpaper.py`) and the pixel-art scene generator (`render_room_wallpaper.mjs`).
+For full documentation (global install, uninstall, and customization guide), see the [**main README at the repo root**](../README.md).
 
-## Commandes rapides (depuis ce dossier)
+## Quick commands (from this folder)
 
-- **Lancer / recharger immédiatement** (remplace proprement l'instance en cours) :
+- **Launch / reload immediately** (cleanly replaces the running instance):
   ```bash
   ./lancer.sh &
   ```
-- **Installer le lanceur menu + démarrage automatique** :
+- **Install menu launcher + autostart**:
   ```bash
   ./install-desktop.sh --autostart
   ```
-- **Désinstaller** (depuis la racine du dépôt) :
+- **Uninstall** (from the repo root):
   ```bash
   ../uninstall.sh
   ```
-- **Exécuter les tests smoke** :
+- **Run smoke tests**:
   ```bash
   python3 test_smoke.py
   ```
 
-## Fichiers principaux
+## Key files
 
-- `pixel_room_wallpaper.py` : fenêtre bureau GTK 3 / Cairo, superposition temps réel (météo, 5 jours, jauges PC & VPS multi-volumes), pause plein écran `Wnck` et synchro écran verrouillé.
-- `render_room_wallpaper.mjs` : rendu pixel-art `480×270` tramé Bayer 8×8 de la chambre (palette jour/crépuscule/nuit, plantes, chat endormi, figurines Evangelion, guirlande, pluie sur vitre).
-- `vps-agent/vps_stats_agent.py` : mini-agent HTTP/JSON sans dépendance à installer sur un VPS distant ([voir sa doc](vps-agent/README.md)).
+- `pixel_room_wallpaper.py`: GTK 3 / Cairo desktop window, live overlays (weather, 5-day card, PC & multi-disk VPS gauges), `Wnck` fullscreen auto-pause, and lock screen sync.
+- `render_room_wallpaper.mjs`: `480×270` Bayer-dithered room renderer (day/dusk/night palette, plants, sleeping cat, Evangelion figurines, fairy lights, raindrops on glass).
+- `vps-agent/vps_stats_agent.py`: zero-dependency HTTP/JSON agent for remote servers ([see its docs](vps-agent/README.md)).

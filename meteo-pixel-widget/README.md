@@ -1,32 +1,32 @@
-# Météo pixel — Widget Bureau Linux autonome
+# Pixel Weather — Standalone Linux Desktop Widget
 
-Adaptation native ultra-légère (`GTK 3` + `Cairo` + `GJS/CJS`, sans navigateur embarqué) du widget **Météo pixel** ([`AxelCorral/meteo-pixel-widget`](https://github.com/AxelCorral/meteo-pixel-widget)), avec 34 paysages/villes en pixel-art animé et détection automatique de la position.
+Ultra-lightweight native adaptation (`GTK 3` + `Cairo` + `GJS/CJS`, no embedded browser) of **meteo-pixel-widget** ([`AxelCorral/meteo-pixel-widget`](https://github.com/AxelCorral/meteo-pixel-widget)), featuring 34 animated pixel-art landscapes/cities and automatic location detection.
 
-> *Note : Si tu utilises le fond d'écran complet [`pixel-room-wallpaper`](../README.md), la météo y est déjà intégrée dans la baie vitrée.*
+> *Note: If you use the full [`pixel-room-wallpaper`](../README.md), weather is already built into the bay window.*
 
-## Lancer, installer ou désinstaller
+## Run, install, or uninstall
 
-- **Lancer** :
+- **Run**:
   ```bash
   ./lancer.sh
   ```
-- **Ajouter au menu d'applications** :
+- **Add to the app menu**:
   ```bash
   ./install-desktop.sh
   ```
-- **Activer aussi au démarrage de la session** :
+- **Enable autostart on login**:
   ```bash
   ./install-desktop.sh --autostart
   ```
-- **Désinstaller** :
+- **Uninstall**:
   ```bash
   rm -f ~/.local/share/applications/meteo-pixel-widget.desktop ~/.config/autostart/meteo-pixel-widget.desktop
-  # Optionnel : supprimer aussi ses réglages
+  # Optional: remove saved settings
   rm -rf ~/.config/meteo-pixel-widget
   ```
 
-## Utilisation
+## Usage
 
-- **Déplacer le widget** : clique-glisse n'importe où sur le paysage (position mémorisée dans `~/.config/meteo-pixel-widget/config.json`).
-- **Explorer les heures** : boutons `‹` / `›`, flèches clavier `←` / `→` ou clic sur l'une des 24 barres de température.
-- **Barre d'actions au survol** (en haut à droite) : position auto, actualiser, réglages (ville, format *Petit / Moyen / Grand / 5 jours*, choix parmi les **34 décors**, langue, `°C`/`°F`, animation ON/OFF, niveau de fenêtre *Sur le bureau / Normale / Premier plan*) et fermer.
+- **Move the widget**: click and drag anywhere on the scene (position saved in `~/.config/meteo-pixel-widget/config.json`).
+- **Browse hours**: use `‹` / `›`, arrow keys `←` / `→`, or click any of the 24 temperature bars.
+- **Hover actions** (top right): auto location, refresh, settings (city, size *Small / Medium / Large / 5 days*, **34 scenes**, language, `°C`/`°F`, animation ON/OFF, window layer *Desktop / Normal / Above*), and close.

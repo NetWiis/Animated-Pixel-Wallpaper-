@@ -1,27 +1,27 @@
-# Stats pixel — Widget Performances PC autonome
+# Pixel Stats — Standalone PC Performance Widget
 
-Jumeau visuel du widget **Météo pixel** pour surveiller ton PC Linux en direct (`GTK 3` + `Cairo` + lecture directe `/proc` et `/sys`, < 0,3 % CPU).
+Visual twin of **Pixel Weather** for monitoring your Linux PC live (`GTK 3` + `Cairo` + direct `/proc` and `/sys` reads, < 0.3% CPU).
 
-> *Note : Si tu utilises le fond d'écran complet [`pixel-room-wallpaper`](../README.md), toutes ces statistiques sont déjà affichées sur les deux écrans du bureau.*
+> *Note: If you use the full [`pixel-room-wallpaper`](../README.md), all these stats are already shown on the two desk monitors.*
 
-## Ce qu'il affiche
+## What it displays
 
-- **Scène bureau PC en pixel-art** synchronisée à l'heure du jour (écran avec courbe CPU en direct, routeur clignotant, tasse fumante et ventilateurs qui accélèrent selon la charge).
-- **5 vues cliquables** : **CPU** (`%`, `GHz`, `°C`), **RAM & ZRAM**, **Disque SSD/NVMe** (espace, débit, `°C`), **Réseau** (`↓` / `↑`), **Températures & Batterie/Uptime**.
+- **Animated pixel-art PC desk scene** synced to time of day (live CPU chart on the monitor, blinking router, steaming mug, and fans that speed up with CPU load).
+- **5 clickable views**: **CPU** (`%`, `GHz`, `°C`), **RAM & ZRAM**, **SSD/NVMe Disk** (usage, speed, `°C`), **Network** (`↓` / `↑`), and **Temperatures & Battery/Uptime**.
 
-## Lancer, installer ou désinstaller
+## Run, install, or uninstall
 
-- **Lancer** :
+- **Run**:
   ```bash
   ./lancer.sh
   ```
-- **Ajouter au menu + démarrage automatique** :
+- **Add to app menu + autostart**:
   ```bash
   ./install-desktop.sh --autostart
   ```
-- **Désinstaller** :
+- **Uninstall**:
   ```bash
   rm -f ~/.local/share/applications/pc-stats-pixel-widget.desktop ~/.config/autostart/pc-stats-pixel-widget.desktop
-  # Optionnel : supprimer aussi ses réglages
+  # Optional: remove saved settings
   rm -rf ~/.config/pc-stats-pixel-widget
   ```
