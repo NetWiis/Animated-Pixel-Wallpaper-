@@ -1,7 +1,16 @@
 # Pixel Room — Animated Pixel-Art Wallpaper for Linux (Weather + PC & VPS Stats)
 
-![Kyoto dusk preview](assets/preview-dusk.png)
-![Seoul night preview](assets/preview-night.png)
+| Kyoto · Dusk (Clear) | Seoul · Night (Clear) |
+| --- | --- |
+| ![Kyoto dusk preview](assets/preview-dusk.png) | ![Seoul night preview](assets/preview-night.png) |
+
+| Osaka · Day (Sunny) | Paris · Golden Hour (Partly Cloudy) |
+| --- | --- |
+| ![Osaka day preview](assets/preview-osaka-day.png) | ![Paris sunset preview](assets/preview-paris-sunset.png) |
+
+| Mont-Saint-Michel · Rain | Mountains · Snow |
+| --- | --- |
+| ![Mont-Saint-Michel rain preview](assets/preview-msm-rain.png) | ![Mountains snow preview](assets/preview-mountain-snow.png) |
 
 A **100% native, ultra-lightweight** animated pixel-art desktop wallpaper (`Python 3` + `GTK 3` + `Cairo` + `GJS/CJS`).
 Uses **~1% CPU** when the desktop is visible and automatically drops to **0.0% CPU** as soon as a window is maximized or fullscreen.
